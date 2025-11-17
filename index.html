@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El Café de Mi Tierra</title>
+  <style>
+    /* -------------------- PALETA -------------------- */
+    :root{
+      --beige:#f4ecd7; /* fondo navbar */
+      --tierra:#d8c49a; /* acentos */
+      --verde:#1f7a3b; /* verde logo */
+      --rojo:#c0322f; /* rojo logo */
+      --cafe-oscuro:#3b1c0a; /* texto */
+      --blanco: #ffffff;
+      --overlay: rgba(0,0,0,0.55);
+    }
+
+    /* --------- RESET / TIPOGRAFIA --------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:var(--cafe-oscuro)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* --------- NAVBAR --------- */
+    .navbar{
+      position:fixed;left:20px;right:20px;top:18px;background:var(--beige);display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-radius:18px;z-index:120;
+      box-shadow:0 6px 20px rgba(0,0,0,0.15);
+    }
+    .logo-container{display:flex;align-items:center;gap:14px}
+    .logo{height:64px}
+
+    nav ul{display:flex;gap:22px;align-items:center;list-style:none}
+    nav a{font-weight:700;font-size:16px;color:var(--cafe-oscuro);padding:6px 0}
+    nav a.active{color:var(--rojo);border-bottom:3px solid var(--rojo)}
+
+    /* mobile menu */
+    .menu-toggle{display:none;background:var(--blanco);border-radius:8px;padding:6px;border:none;cursor:pointer}
+
+    /* --------- HERO --------- */
+    .hero {
+  padding-top: 140px;   /* baja el título para que no lo tape el menú */
+}
+
+
+    .hero{position:relative;height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:18px}
+       .hero {
+  padding-top: 140px;   /* baja el título para que no lo tape el menú */
+}
+    .hero-bg{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:0}
+    .overlay{position:absolute;inset:0;background:var(--overlay);z-index:1}
+    .hero-content{position:relative;z-index:2;color:var(--blanco);display:flex;flex-direction:column;align-items:center;gap:18px}
+    .hero-logo{width:220px;max-width:40vw}
+    .hero h1{font-size:48px;line-height:1.05;font-weight:800;text-shadow:0 6px 18px rgba(0,0,0,0.5);padding:0 18px}
+
+    /* decorative wave at bottom */
+    .hero .wave{position:absolute;left:0;right:0;bottom:-2px;height:80px;z-index:3}
+
+    /* --------- SECTIONS --------- */
+    section{padding:84px 5vw}
+    .container{max-width:1200px;margin:0 auto}
+
+    h2.section-title{font-size:30px;color:var(--cafe-oscuro);margin-bottom:18px}
+    p.lead{color:#444;margin-bottom:14px}
+
+    /* Nuestro Café cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--blanco);border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+    .card h3{color:var(--verde);margin-bottom:8px}
+    .card p{font: size 200px;color:#333}
+
+    /* experiencias - list of tours */
+    .exper-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .tour{background:linear-gradient(180deg,var(--beige),#fff);padding:18px;border-radius:14px}
+
+    /* tienda grid */
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{border-radius:12px;overflow:hidden;background:var(--blanco);box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+    .product .meta{padding:12px}
+    .price{font-weight:800;color:var(--cafe-oscuro)}
+    .buy-btn{display:inline-block;margin-top:8px;background:var(--rojo);color:white;padding:8px 12px;border-radius:8px}
+
+    /* galería */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+
+    /* blog */
+    .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .post{background:var(--white);padding:12px;border-radius:10px}
+
+    /* fincas list */
+    .fincas{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+    /* certificaciones */
+    .certs{display:flex;gap:12px;flex-wrap:wrap}
+    .cert{background:#fff;padding:10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+
+    /* map */
+    .map-wrap iframe{width:100%;height:350px;border:0;border-radius:8px}
+
+    /* contacto */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:24px}
+    form .field{margin-bottom:12px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd}
+    button.primary{background:var(--verde);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+
+    /* footer */
+    footer{background:#3b1c0a;color:#fff;padding:28px 5vw}
+    footer .foot-grid{display:flex;justify-content:space-between;gap:20px;max-width:1200px;margin:0 auto}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .cards,.exper-list,.product-grid,.posts{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+      .hero h1{font-size:38px}
+    }
+    @media (max-width:700px){
+      .navbar{left:12px;right:12px;padding:10px}
+      nav ul{display:none}
+      .menu-toggle{display:block}
+      .hero{height:78vh}
+      .hero-logo{width:160px}
+      .cards,.exper-list,.product-grid,.posts{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .logo{height:52px}
+    }
+
+    /* small helpers */
+    .muted{color:#666}
+    .center{text-align:center}
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo-container">
+      <img src="LOG1.jpg" alt="El Café de Mi Tierra" class="logo">
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#inicio" class="active">Inicio</a></li>
+        <li><a href="#nuestro-cafe">Nuestro Café</a></li>
+        <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+        <li><a href="#experiencias">Experiencias</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#fincas">Fincas</a></li>
+        <li><a href="#certificaciones">Certificaciones</a></li>
+        <li><a href="#mapa">Mapa</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <button class="menu-toggle" aria-label="Mostrar menú">☰</button>
+  </header>
+
+  <!-- HERO -->
+    <!-- HERO -->
+     
+  <section id="inicio" class="hero">
+    <img src="LOG1.jpg" class="hero-bg" alt="Finca de café">
+    <div class="overlay"></div>
+    <div class="hero-content container">
+      <h1>EL CAFE DE MI TIERRA</h1>
+      <img src="LOG1.jpg" class="hero-logo" alt="logo">
+      <h1>De la semilla a la taza</h1>
+      <p class="muted"><span style="color: #ffffff;">Vive la experiencia completa del café: desde nuestros cultivos hasta tu taza favorita</span>.</p>
+    </div>
+    <svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,30 C150,90 350,0 600,30 C850,60 1050,10 1200,30 L1200,100 L0,100 Z" fill="var(--beige)"/></svg>
+  </section>
+
+  <!-- NUESTRO CAFÉ -->
+  <section id="nuestro-cafe">
+    <div class="container">
+      <h2 class="section-title">Nuestro Café</h2>
+      <p class="lead">En El Café de Mi Tierra creemos que un buen café comienza mucho antes de llegar a la taza. Nuestros granos provienen de pequeños caficultores ubicados en zonas montañosas donde el clima, la altura y la fertilidad del suelo crean las condiciones perfectas para un café de origen puro y equilibrado.
+Cada cosecha es seleccionada manualmente por manos expertas que reconocen la madurez exacta del grano. Después, el café se somete a procesos tradicionales de despulpado, fermentación y secado al sol, preservando así todas sus notas naturales.
+Nuestro objetivo es llevarte un café que mantenga vivo el aroma, la tradición y la identidad de nuestra tierra; un café que hable por sí mismo, que cuente historias y que te acompañe en cada momento del día.
+En cada sorbo encontrarás notas dulces, frutales y achocolatadas, resultado de una dedicación que ha pasado de generación en generación..</p>
+
+<div class="section-images">
+    
+    
+    
+</div>
+      
+      <div class="cards">
+        <article class="card">
+          <h3>Variedad: Castillo</h3>
+          <img src="IMG2.jpg" alt="Imagen relacionada"/>
+          <p>Plántulas seleccionadas por su resistencia y perfil dulce. Notas: chocolate, caramelo y frutos rojos.</p>
+        </article>
+        <article class="card">
+          <h3>Proceso: Lavado</h3>
+          <img src="IMG1.jpg" alt="Imagen relacionada"/>
+          <p>El proceso tradicional que resalta la claridad y acidez balanceada del grano. Ideal para filtros y cafés de especialidad.</p>
+        </article>
+        <article class="card">
+          <h3>Altura</h3>
+          <img src="IMG4.jpg" alt="Imagen relacionada"/>
+          <p>2000-2200 msnm en promedio en nuestras fincas asociadas, lo que aporta complejidad aromática y buena acidez.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre-nosotros" style="background:linear-gradient(180deg,#fff,var(--tierra));">
+    <div class="container">
+      <h2 class="section-title">Sobre Nosotros</h2>
+<div class="section-images">
+
+</div>
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:280px">
+          <p class="lead">El Café de Mi Tierra nace de familias caficultoras con generaciones dedicadas al cultivo responsable. Nuestra misión es llevar un café con identidad, apoyando a las comunidades y cuidando el entorno.</p>
+          <ul style="margin-top:12px;color:#333;list-style:disc;padding-left:18px">
+            <li>Comercio justo y pago digno</li>
+            <li>Prácticas agroecológicas</li>
+            <li>Procesos trazables y control de calidad</li>
+            <li>Nacimos con una misión clara: honrar la riqueza cafetera de Colombia y compartirla con el mundo. Somos una empresa familiar que respeta profundamente la tierra y valora el trabajo de los caficultores que hacen posible esta tradición.
+Nuestro proyecto comenzó como un sueño sencillo: llevar el verdadero sabor de nuestra región a las personas que aprecian un café auténtico, cultivado de forma responsable y sostenible. Con el paso del tiempo, nos hemos convertido en un puente entre los productores y los amantes del café, apoyando prácticas agrícolas limpias e impulsando el comercio justo.
+Queremos que cada cliente conozca no solo el sabor de nuestro café, sino también la historia que hay detrás de él: el esfuerzo, el conocimiento y la pasión de quienes lo cultivan. Por eso trabajamos diariamente para ofrecer una experiencia completa, transparente y llena de identidad.</li>
+          </ul>
+        </div>
+        <div style="flex:1;min-width:280px">
+          <img src="IMG3.jpg" alt="Nuestro equipo" style="border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.12)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- SOBRE NOSOTROS -->
+  <section id="sobre-nosotros" style="background:linear-gradient(180deg,#fff,var(--tierra));">
+    <div class="container">
+      <h2 class="section-title">Nuestro Equipo de Trabajo</h2>
+<div class="section-images">
+
+</div>
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:280px">
+          <p class="lead">En El Café de Mi Tierra contamos con un equipo apasionado por la tradición cafetera y comprometido con ofrecer experiencias auténticas y de alta calidad. Cada uno de nuestros colaboradores aporta conocimientos, esfuerzo y amor por el grano que representa la esencia de nuestra región.
+Nuestro equipo está conformado por caficultores expertos, tostadores dedicados, baristas creativos y un grupo humano enfocado en brindar un servicio cercano y amable. Trabajamos juntos para garantizar que cada etapa del proceso —desde la siembra y la recolección, hasta la preparación y entrega— conserve el sabor y la historia que caracterizan nuestro café.
+Creemos firmemente en el trabajo en equipo, en el respeto por la tierra y en la importancia de apoyar a las familias que dependen de este oficio ancestral. Por eso cada taza de El Café de Mi Tierra no solo es una bebida, sino el resultado de la dedicación de un equipo que trabaja con orgullo, unidad y pasión.</p>
+          <li>Juan Alberto Ramírez - Maestro Caficultor</li>
+           <li>Zindy Silva - Maestro tostadora</li>
+           <li>Wilder Garcia - Barista Profesional</li>
+           <li>Wilder Garcia - Especialista en Control de Calidad</li>
+           <li>Wilder Garcia - Directora Administrativa y Comercial</li>
+           <li>Nicolas Diaz - Coordinador</li>
+           <li>Robinson Riscanebo - Equipo de experiencia turistica</li>
+          <ul style="margin-top:12px;color:#333;list-style:disc;padding-left:18px">
+          </li>
+          </ul>
+        </div>
+        <div style="flex:1;min-width:280px">
+          <img src="nues.jpg" alt="Nuestro equipo" style="border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.12)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIAS -->
+  <section id="experiencias">
+    <div class="container">
+      <h2 class="section-title">Experiencias</h2>
+<div class="section-images">
+
+</div>
+      <p class="lead">En El Café de Mi Tierra no solo vendemos café: ofrecemos experiencias que te conectan con el origen mismo del grano. Queremos que vivas la magia de la cultura cafetera desde adentro.
+Realizamos visitas a fincas donde podrás recorrer los cultivos, conocer a los productores y participar en actividades como la recolección de café, el secado y los procesos de beneficio. También ofrecemos catas guiadas, donde aprenderás a identificar fragancias, sabores y perfiles según el tipo de tostión.
+Para quienes desean un acercamiento más profundo, contamos con talleres de barismo básico, preparación en métodos filtrados y experiencias sensoriales diseñadas para despertar tus sentidos.
+Cada actividad está pensada para que sientas, aprendas y disfrutes, entendiendo que el café es mucho más que una bebida: es cultura, tradición y arte.
+Vive tours, talleres y estadías en nuestras fincas. Perfecto para grupos, familias y amantes del café.</p>
+      
+      <div class="exper-list">
+        <div class="tour">
+          <h3>Tours a la finca</h3>
+          <p>Visita plantaciones, aprende sobre la recolección y disfruta una degustación guiada por nuestros expertos.</p>
+          <img src="GAL66.jpg" alt="Imagen relacionada"/>
+        </div>
+        <div class="tour">
+          <h3>Taller de catación</h3>
+          <p>Identifica notas de taza, aprende a catar profesionalmente y mejora tu experiencia como consumidor.</p>
+          <img src="TALL.jpg" alt="Imagen relacionada"/>
+        </div>
+        <div class="tour">
+          <h3>Estadía rural</h3>
+          <p>Vive 2 o 3 días en la finca con alojamiento, comidas típicas y actividades en el cultivo.</p>
+          <img src="EST.jpg" alt="Imagen relacionada"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIENDA -->
+  <section id="tienda">
+    <div class="container">
+      <h2 class="section-title">Tienda</h2>
+<div class="section-images">
+
+</div>
+      <p class="lead">Compra nuestros granos y productos. Envíos nacionales y packs especiales para empresas.</p>
+
+      <div class="product-grid">
+        <div class="product">
+          <img src="TIENDA1.jpg" alt="Café en grano">
+          <div class="meta">
+            <h4>Grano Tostado - 250g</h4>
+            <div class="price">$18.000</div>
+            <a class="buy-btn" href="#">Comprar</a>
+          </div>
+        </div>
+        <div class="product">
+          <img src="TIENDA2.jpg" alt="Café molido">
+          <div class="meta">
+            <h4>Molienda para Espresso - 250g</h4>
+            <div class="price">$18.000</div>
+            <a class="buy-btn" href="#">Comprar</a>
+          </div>
+        </div>
+        <div class="product">
+          <img src="TIENDA3.jpg" alt="Pack regalo">
+          <div class="meta">
+            <h4>Pack Regalo</h4>
+            <div class="price">$45.000</div>
+            <a class="buy-btn" href="#">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="container">
+      <h2 class="section-title">Galería</h2>
+<div class="section-images">
+
+</div>
+      <div class="gallery">
+        <img src="GAL00.jpg" alt="gal1">
+        <img src="gal11.jpg" alt="gal2">
+        <img src="GAL88.jpg" alt="gal3">
+        <img src="GAL22.jpg" alt="gal4">
+        <img src="GAL33.jpg" alt="gal5">
+        <img src="GAL44.jpg" alt="gal6">
+        <img src="GAL55.jpg" alt="gal7">
+        <img src="GAL77.jpg" alt="gal8">
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <div class="container">
+      <h2 class="section-title">Blog</h2>
+<div class="section-images">
+   
+</div>
+      <p class="lead">Historias, recetas y entradas sobre café y campo.</p>
+      <div class="posts">
+        <article class="post">
+          <h4>Cómo preparamos nuestro café</h4>
+          <p class="muted">Un recorrido por el proceso.</p>
+          <img src="COMO.jpg" alt="Imagen relacionada"/>
+        </article>
+        <article class="post">
+          <h4>Consejos para conservar tu grano</h4>
+          <p class="muted">Mejora la vida útil y el sabor.</p>
+          <img src="BLOG1.jpg" alt="Imagen relacionada"/>
+        </article>
+        <article class="post">
+          <h4>Perfil de catación: notas y recetas</h4>
+          <p class="muted">Guía rápida de sabores.</p>
+          <img src="BLOG3.jpg" alt="Imagen relacionada"/>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINCAS PRODUCTORAS -->
+  <section id="fincas">
+    <div class="container">
+      <h2 class="section-title">Fincas Productoras</h2>
+<div class="section-images">
+    <img src="img1.jpg" alt="Imagen relacionada"/>
+</div>
+      <p class="lead">Trabajamos con fincas familiares certificadas por buenas prácticas.</p>
+      <div class="fincas">
+        <div class="card"><h4>Finca Villa Nubia</h4><p class="muted">Guacamayas  - 2200 msnm</p><p class="muted">Está ubicada en el municipio de Guacamayas, en la provincia de Gutiérrez, Boyacá, Colombia. 
+Wikipedia
++2
+Facebook
++2
+
+Es un proyecto cafetero con alto sentido familiar: llevan todo el proceso “desde la semilla hasta la taza”. 
+Sogeocol
+
+Su cultivo se desarrolla a una altitud bastante alta (entre 1.950 y 2.100 metros sobre el nivel del mar), lo cual favorece la producción de café de especialidad. 
+Boyacá 95.6 fm
+
+Emplean a varias familias en la región: según fuentes, el proyecto genera empleo para 10 familias a lo largo de toda la cadena de valor. 
+Boyacá 95.6 fm
+
+Variedades de café: en la finca siembran variedades como Castillo y también Bourbon Rosado, según declaraciones de los dueños.</p></div>
+        <img src="FINCA1.jpg" alt="Imagen relacionada"/>
+        <div class="card"><h4>Finca El Roble</h4><p class="muted">El Cocuy - 2100 msnm</p><p class="muted">La finca El Café de Mi Tierra es un proyecto familiar ubicado en las montañas del municipio de El Cocuy, Boyacá, un territorio reconocido por su biodiversidad, sus aguas cristalinas y las majestuosas cumbres de la Sierra Nevada. En este entorno único nace un café de altura, cultivado a más de 2.000 metros sobre el nivel del mar, donde el clima frío y los suelos minerales favorecen granos de alta calidad.
+
+Nuestra finca combina tradición y modernidad: sembramos variedades como Castillo, Caturra y Bourbon Rosado, manejadas con prácticas agrícolas sostenibles, protegidas bajo sombra natural y cuidadas grano a grano por manos campesinas que han heredado el conocimiento de generación en generación.</p></div>
+        <img src="FINCA2.jpg" alt="Imagen relacionada"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICACIONES -->
+  <section id="certificaciones">
+    <div class="container">
+      <h2 class="section-title">Certificaciones</h2>
+<div class="section-images">
+
+</div>
+      <div class="certs">
+        <img src="CERT.jpg" alt="Imagen relacionada"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA DEL ORIGEN -->
+  <section id="mapa">
+    <div class="container">
+      <h2 class="section-title">Mapa del Origen</h2>
+<div class="section-images">
+
+</div>
+      <p class="lead">Ubicación de nuestras fincas y puntos de interés.</p>
+      <div class="map-wrap">
+        <!-- sustituir src por tu mapa / iframe real -->
+<iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.7122540850323!2d-72.5400746!3d6.4485779!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e690d691c6a7341%3A0x90bcad39391fef73!2sCaf%C3%A9%20de%20Mi%20Tierra!5e0!3m2!1ses-419!2sco!4v1731871234567!5m2!1ses-419!2sco" 
+  width="100%" 
+  height="500" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+<div class="section-images">
+
+</div>
+      <div class="contact-grid">
+        <div>
+          <p class="lead">¿Tienes preguntas o quieres reservar una experiencia? Escríbenos.</p>
+          <form id="contactForm">
+            <div class="field"><input type="text" name="name" placeholder="Nombre" required></div>
+            <div class="field"><input type="email" name="email" placeholder="Correo electrónico" required></div>
+            <div class="field"><select name="topic"><option>Consulta</option><option>Reserva</option><option>Tienda</option></select></div>
+            <div class="field"><textarea name="message" rows="6" placeholder="Mensaje"></textarea></div>
+            <button class="primary" type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+
+        <aside style="background:linear-gradient(180deg,var(--beige),#fff);padding:18px;border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,0.06)">
+          <h4>Información</h4>
+          <p class="muted">Tel: +57 3015129910</p>
+          <p class="muted">Email: elcafedemitierra2017@gmail.com</p>
+          <p class="muted">Dirección: Finca villa nubia, guacamayas boyaca</p>
+          <div style="margin-top:12px"><a href="#" class="buy-btn">Reservar Tour</a></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding: 40px; background-color: #f4f0e6;">
+    <h2 style="text-align: center; font-size: 32px; margin-bottom: 20px;">Contáctanos</h2>
+
+    <p style="text-align: center; font-size: 20px; margin-bottom: 30px;">
+        Cuéntanos qué deseas hacer en este formulario.
+    </p>
+
+    <form id="formContacto" 
+          style="max-width: 700px; margin: auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 0 15px rgba(0,0,0,0.1);">
+
+        <!-- Tipo de solicitud -->
+        <label style="font-size: 20px; font-weight: 600;">¿Qué deseas hacer?</label><br>
+        <select name="motivo" required 
+                style="width: 100%; padding: 12px; margin-top: 10px; font-size: 18px; border-radius: 8px;">
+            <option value="">Selecciona una opción</option>
+            <option value="compra">Comprar productos</option>
+            <option value="queja">Hacer una queja</option>
+            <option value="reclamo">Hacer un reclamo</option>
+            <option value="cotizacion">Solicitar cotización</option>
+            <option value="otro">Otro</option>
+        </select>
+
+        <!-- Nombre -->
+        <label style="font-size: 20px; font-weight: 600; margin-top: 20px;">Nombre completo</label>
+        <input type="text" name="nombre" required 
+               style="width: 100%; padding: 12px; margin-top: 5px; font-size: 18px; border-radius: 8px;">
+
+        <!-- Email -->
+        <label style="font-size: 20px; font-weight: 600; margin-top: 20px;">Correo electrónico</label>
+        <input type="email" name="email" required 
+               style="width: 100%; padding: 12px; margin-top: 5px; font-size: 18px; border-radius: 8px;">
+
+        <!-- Teléfono -->
+        <label style="font-size: 20px; font-weight: 600; margin-top: 20px;">Número de teléfono</label>
+        <input type="text" name="telefono" 
+               style="width: 100%; padding: 12px; margin-top: 5px; font-size: 18px; border-radius: 8px;">
+
+        <!-- Mensaje -->
+        <label style="font-size: 20px; font-weight: 600; margin-top: 20px;">Mensaje</label>
+        <textarea name="mensaje" required 
+                  style="width: 100%; height: 140px; padding: 12px; margin-top: 5px; font-size: 18px; border-radius: 8px;"></textarea>
+
+        <!-- Botón -->
+        <button type="submit" 
+                style="width: 100%; padding: 14px; font-size: 20px; background-color: #6b3e15; color: white; border: none; border-radius: 10px; margin-top: 25px; cursor: pointer;">
+            Enviar formulario
+        </button>
+    </form>
+</section>
+<style>
+.social-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.social-row img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+</style>
+
+<section id="contacto">
+  <div class="container">
+    
+    <h2 class="section-title">Links directo a nuestras redes sociales</h2>
+
+    <!-- AQUI CAMBIÉ LA CLASE -->
+    <div class="social-row">
+
+      <a href="https://www.instagram.com/elcafedemitierra2017/?hl=es-la" target="_blank">
+        <img src="Instagram_icon.png" alt="Instagram">
+      </a>
+
+      <a href="https://www.facebook.com/p/EL-CAF%C3%89-DE-MI-TIERRA-100063551651371/?locale=es_LA" target="_blank">
+        <img src="face.png" alt="Facebook">
+      </a>
+
+      <a href="https://wa.me/573015129910" target="_blank">
+        <img src="whatsapp.png" alt="WhatsApp">
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid container">
+      <div>
+        <img src="LOG1.jpg" alt="logo" style="height:48px;margin-bottom:8px">
+        <p style="max-width:320px;">El Café de Mi Tierra — Café sostenible y de origen, apoyando familias cafeteras.</p>
+      </div>
+      <div>
+        <h4>Siguenos</h4>
+        <p class="muted">Instagram · Facebook · WhatsApp</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle (simple)
+    const btn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav ul');
+    btn.addEventListener('click', ()=>{
+      if(nav.style.display === 'flex') nav.style.display = 'none';
+      else nav.style.display = 'flex';
+    });
+
+    // Smooth scroll for internal anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const id = this.getAttribute('href');
+        if(id === '#') return;
+        document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Contact form demo (no backend)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Gracias! Hemos recibido tu mensaje.');
+      this.reset();
+    });
+  </script>
+<script>
+document.getElementById('formContacto').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const data = {
+        motivo: this.motivo.value,
+        nombre: this.nombre.value,
+        email: this.email.value,
+        telefono: this.telefono.value,
+        mensaje: this.mensaje.value
+    };
+
+    const API_URL = "https://script.google.com/a/macros/jdc.edu.co/s/AKfycbwywdSHQwUjLDogpsYev3ZQIWoFlGgzGkVD0DG9A5SvL32O1I7ipnMrWhYZSNgfW_jU/exec";
+
+    await fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+
+    alert("✔ Tu formulario fue enviado correctamente. Gracias por contactarnos.");
+    this.reset();
+});
+</script>
+
+</body>
+
+</html>
